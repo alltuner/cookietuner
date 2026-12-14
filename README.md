@@ -146,7 +146,7 @@ cookietuner capture --url https://example.com/login \
 This reaches cookies a store reader can't: session cookies, cookies kept only in memory, and HttpOnly cookies on a macOS version that denies access to Chrome's own store.
 
 > **Note**
-> `--passwords` is the only option that reads your Chrome profile folder, to copy the extension out of it. macOS withholds that folder until the program running cookietuner has Full Disk Access (System Settings > Privacy & Security), and without it the capture fails with `ProfileAccessDenied`. Capturing without `--passwords` needs no access at all.
+> `--passwords` is the only option that reads your Chrome profile folder, to copy the extension out of it. On macOS 27 that folder is restricted to Chrome itself and Full Disk Access does not lift it, so the capture fails with `ProfileAccessDenied`: drop `--passwords` and sign in by typing. On earlier macOS versions, grant Full Disk Access to your terminal (System Settings > Privacy & Security). Capturing without `--passwords` needs no access at all.
 
 ### Use from Python
 

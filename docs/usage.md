@@ -288,19 +288,20 @@ Store identity, which the copy keeps.
 #### The access `--passwords` needs
 
 This is the only part of `capture` that reads your Chrome profile folder, to
-copy the extension out of it. macOS withholds that folder until the program
-running cookietuner has Full Disk Access, and a capture that can't read it fails
-with:
+copy the extension out of it. macOS restricts that folder, and a capture that can't read it fails with:
 
 ```
 Error: Chrome's profile folder is unreadable: ...
 ```
 
-That's `ProfileAccessDenied`, exit code 6. To fix it, open **System Settings >
-Privacy & Security > Full Disk Access** and grant it to the terminal or app
-cookietuner runs under, then try again. It is a different failure from the
-extension simply not being installed (`PasswordsExtensionMissing`, exit code 7),
-which Full Disk Access won't help with.
+That's `ProfileAccessDenied`, exit code 6. On macOS 27 the folder is restricted to
+Chrome itself and Full Disk Access does not lift it, so `--passwords` can't load
+the extension there: drop the flag and sign in by typing. On earlier macOS
+versions, open **System Settings > Privacy & Security > Full Disk Access**, grant
+it to the terminal or app cookietuner runs under, then try again. It is a
+different failure from the extension simply not being installed
+(`PasswordsExtensionMissing`, exit code 7), which Full Disk Access won't help
+with.
 
 Capturing without `--passwords` needs no access to the folder at all, so if you
 only need the cookies, drop the flag.
