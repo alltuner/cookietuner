@@ -1,5 +1,4 @@
 ---
-tagline: Read browser cookies on macOS, or capture a fresh sign-in.
 install:
   - label: uv
     command: uv tool install cookietuner

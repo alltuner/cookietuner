@@ -20,15 +20,17 @@ cookietuner copies the extension from the one already installed in your own Chro
 The profile is new on every capture, so the extension asks to pair with the Passwords app on each run. That is the cost of leaving nothing behind.
 :::
 
-## Give the terminal access to Chrome's folder
+## Access to Chrome's folder
 
-`--passwords` is the only option that reads your Chrome profile folder, to copy the extension out of it. macOS withholds that folder until the program that runs cookietuner has Full Disk Access. Without it, the capture fails with this error and exit code 6:
+`--passwords` is the only option that reads your Chrome profile folder, to copy the extension out of it. macOS restricts that folder. When cookietuner can't read it, the capture fails with this error and exit code 6:
 
 ```text
 Error: Chrome's profile folder is unreadable: ...
 ```
 
-To fix it, open System Settings, then Privacy & Security, then Full Disk Access. Grant it to the terminal or app that runs cookietuner, and try again.
+On macOS 27 the folder is restricted to Chrome itself, and Full Disk Access does not lift it. `--passwords` can't load the extension there: drop the flag and sign in by typing. A capture without `--passwords` needs no access to the folder.
+
+On earlier macOS versions, open System Settings, then Privacy & Security, then Full Disk Access. Grant it to the terminal or app that runs cookietuner, and try again.
 
 If the extension is not installed in Chrome, the capture fails with exit code 7. Full Disk Access does not help with that one: install the extension.
 
