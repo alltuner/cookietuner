@@ -1,0 +1,5 @@
+# ABOUTME: The cookietuner site's only config for the All Tuner docs kit (see CONVENTIONS.md, section 2).
+# ABOUTME: Name and description come from the registry by slug, so they are not repeated here.
+slug: cookietuner
+repo: alltuner/cookietuner
+umami: a16d0e28-78d6-5973-a6b6-81e829d29909
