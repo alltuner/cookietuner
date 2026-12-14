@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-The `cookietuner` command has three subcommands: `cookies`, `capture` and `profiles`. `cookietuner --help` lists them, and `cookietuner <command> --help` lists the options of one. On a system other than macOS, every command prints an error and exits with code 1.
+The `cookietuner` command has the subcommands `cookies`, `capture` and `profiles`. `cookietuner --help` lists them, and `cookietuner <command> --help` lists the options of one. On a system other than macOS, every command prints an error and exits with code 1.
 
 ## `cookies`
 
@@ -45,7 +45,7 @@ cookietuner capture --url https://example.com/login \
 | `--passwords` | Load Apple's iCloud Passwords extension, to sign in from the Passwords app instead of typing. Off by default. |
 | `--proxy` | A proxy for the browser, for example `socks5://127.0.0.1:1080`. |
 
-The guides explain the options in use: [Capture a session](/docs/guides/capture-a-session/), [Wait for the right cookies](/docs/guides/wait-for-a-sign-in/), [Sign in from the Passwords app](/docs/guides/sign-in-from-the-passwords-app/) and [Replay a session elsewhere](/docs/guides/replay-a-session/).
+The guides explain the options in use: [Capture a session](/docs/guides/capture-a-session/), [Wait for the right cookies](/docs/guides/wait-for-the-right-cookies/), [Sign in from the Passwords app](/docs/guides/sign-in-from-the-passwords-app/) and [Replay a session elsewhere](/docs/guides/replay-a-session/).
 
 ## `profiles`
 

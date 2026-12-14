@@ -28,18 +28,18 @@ cookies: list[Cookie] = capture(
 
 Opens Google Chrome on a throwaway profile, waits while a person signs in, and returns the cookies that session set. The profile is deleted when the capture ends, including on timeout, cancellation or error. All arguments are keyword-only.
 
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| `url` | `str` | required | Page to open, usually a sign-in form. |
-| `domains` | `Iterable[str] \| None` | `None` | Keep only cookies for exactly these domains. A leading dot is ignored and subdomains do not match. Every domain is kept when empty. |
-| `until` | `Iterable[str] \| Callable \| None` | `None` | Cookie names or globs to wait for, or a predicate. |
-| `until_values` | `Iterable[str] \| None` | `None` | Value conditions, each `name=glob` or `name!=glob`. |
-| `until_url` | `str \| None` | `None` | A glob that an open page's URL must match. With a leading `!`, a glob that no page may match. |
-| `settle` | `float` | `0.0` | Seconds to keep polling after the conditions first hold. |
-| `timeout` | `float` | `300.0` | Seconds before giving up. |
-| `passwords` | `bool` | `False` | Load Apple's iCloud Passwords extension, copied from your own Chrome. Pairing is asked for on every capture. This is the only option that needs access to your Chrome profile folder. |
-| `proxy` | `str \| None` | `None` | Proxy for the browser, for example `socks5://127.0.0.1:1080`. |
-| `on_progress` | `Callable[[list[str]], None] \| None` | `None` | Called with the conditions still outstanding whenever that list changes. |
+| Argument | Description |
+|---|---|
+| `url` | Page to open, usually a sign-in form. Required. |
+| `domains` | Keep only cookies for exactly these domains. A leading dot is ignored and subdomains do not match. Every domain is kept when empty. Default: `None`. |
+| `until` | Cookie names or globs to wait for, or a predicate. Default: `None`. |
+| `until_values` | Value conditions, each `name=glob` or `name!=glob`. Default: `None`. |
+| `until_url` | A glob that an open page's URL must match. With a leading `!`, a glob that no page may match. Default: `None`. |
+| `settle` | Seconds to keep polling after the conditions first hold. Default: `0.0`. |
+| `timeout` | Seconds before giving up. Default: `300.0`. |
+| `passwords` | Load Apple's iCloud Passwords extension, copied from your own Chrome. Pairing is asked for on every capture. This is the only option that needs access to your Chrome profile folder. Default: `False`. |
+| `proxy` | Proxy for the browser, for example `socks5://127.0.0.1:1080`. Default: `None`. |
+| `on_progress` | Called with the conditions still outstanding whenever that list changes. Default: `None`. |
 
 It returns the cookies in effect when the wait finished, exactly as the browser had them. A chunked cookie comes back in chunks, and nothing is rewritten.
 
@@ -109,30 +109,30 @@ from cookietuner import Cookie
 
 A pydantic model.
 
-| Field | Type | Description |
-|---|---|---|
-| `domain` | `str` | Cookie domain. |
-| `name` | `str` | Cookie name. |
-| `value` | `str` | Cookie value. |
-| `path` | `str` | Cookie path. |
-| `expires` | `datetime \| None` | Expiry time. `None` for a session cookie. |
-| `is_secure` | `bool` | The Secure flag. |
-| `is_httponly` | `bool` | The HttpOnly flag. |
-| `same_site` | `str \| None` | The SameSite policy: `none`, `lax` or `strict`. |
-| `is_expired` | `bool` | Computed: whether the cookie has expired. |
+| Field | Description |
+|---|---|
+| `domain` | `str`. Cookie domain. |
+| `name` | `str`. Cookie name. |
+| `value` | `str`. Cookie value. |
+| `path` | `str`. Cookie path. |
+| `expires` | `datetime \| None`. Expiry time. `None` for a session cookie. |
+| `is_secure` | `bool`. The Secure flag. |
+| `is_httponly` | `bool`. The HttpOnly flag. |
+| `same_site` | `str \| None`. The SameSite policy: `none`, `lax` or `strict`. |
+| `is_expired` | `bool`. Computed: whether the cookie has expired. |
 
 ## `CapturedSession`
 
 What `capture_session` returns: the cookies, and the browser that signed in.
 
-| Field | Type | Description |
-|---|---|---|
-| `cookies` | `list[Cookie]` | Exactly what `capture` would have returned. |
-| `user_agent` | `str` | The user agent string that the browser sends. |
-| `client_hints` | `dict[str, str]` | `sec-ch-ua`, `sec-ch-ua-mobile` and `sec-ch-ua-platform`, as this Chrome sends them. |
-| `high_entropy_hints` | `dict[str, str]` | `sec-ch-ua-full-version-list`, `sec-ch-ua-platform-version`, `sec-ch-ua-arch`, `sec-ch-ua-bitness` and `sec-ch-ua-model`. |
-| `accept_language` | `str \| None` | The languages of the browser, as it renders them: `en-GB,en-US;q=0.9,en;q=0.8`. |
-| `final_url` | `str \| None` | The page the capture ended on. It can carry tokens in its query string. |
+| Field | Description |
+|---|---|
+| `cookies` | `list[Cookie]`. Exactly what `capture` would have returned. |
+| `user_agent` | `str`. The user agent string that the browser sends. |
+| `client_hints` | `dict[str, str]`. `sec-ch-ua`, `sec-ch-ua-mobile` and `sec-ch-ua-platform`, as this Chrome sends them. |
+| `high_entropy_hints` | `dict[str, str]`. `sec-ch-ua-full-version-list`, `sec-ch-ua-platform-version`, `sec-ch-ua-arch`, `sec-ch-ua-bitness` and `sec-ch-ua-model`. |
+| `accept_language` | `str \| None`. The languages of the browser, as it renders them: `en-GB,en-US;q=0.9,en;q=0.8`. |
+| `final_url` | `str \| None`. The page the capture ended on. It can carry tokens in its query string. |
 
 `headers()` returns the headers that this browser sends without being asked: the user agent, the language and the three low-entropy `sec-ch-ua` hints. The high-entropy hints are left out, because a site receives those only when it asks for them with `Accept-CH`. Send them yourself if it does.
 
@@ -165,10 +165,10 @@ Exit code 2 is left alone. The command line itself exits with 2 when an option i
 from cookietuner import chrome
 ```
 
-| Function | Returns | Description |
-|---|---|---|
-| `chrome.get_cookies(domain=None, profile="Default")` | `list[Cookie]` | Reads and decrypts the cookies of one Chrome profile. `domain` matches exactly. |
-| `chrome.list_profiles()` | `list[BrowserProfile]` | Lists the Chrome profiles that have a cookie file. |
+| Function | Description |
+|---|---|
+| `chrome.get_cookies(domain=None, profile="Default")` | Returns `list[Cookie]`. Reads and decrypts the cookies of one Chrome profile. `domain` matches exactly. |
+| `chrome.list_profiles()` | Returns `list[BrowserProfile]`. Lists the Chrome profiles that have a cookie file. |
 
 Both raise `CookieStoreUnreadable` when the folder or file exists but cannot be read.
 
@@ -178,9 +178,9 @@ Both raise `CookieStoreUnreadable` when the folder or file exists but cannot be 
 from cookietuner import safari
 ```
 
-| Function | Returns | Description |
-|---|---|---|
-| `safari.get_cookies(domain=None, profile="Default")` | `list[Cookie]` | Reads Safari's cookie file. `profile` is ignored, because Safari has one profile. |
-| `safari.list_profiles()` | `list[BrowserProfile]` | Returns the one Safari profile, or an empty list if there is no cookie file. |
+| Function | Description |
+|---|---|
+| `safari.get_cookies(domain=None, profile="Default")` | Returns `list[Cookie]`. Reads Safari's cookie file. `profile` is ignored, because Safari has one profile. |
+| `safari.list_profiles()` | Returns `list[BrowserProfile]`. Returns the one Safari profile, or an empty list if there is no cookie file. |
 
 A `BrowserProfile` has the fields `browser`, `profile_name` and `path`, all `str`.

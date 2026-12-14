@@ -9,8 +9,8 @@ install_note: Or run it once with `uvx cookietuner cookies -b safari`.
 usage:
   lang: sh
   code: |
-    cookietuner cookies -b chrome -d github.com
-  caption: Print the cookies that Chrome stores for github.com.
+    cookietuner cookies -b safari -d github.com
+  caption: Print the cookies that Safari stores for github.com.
 demo:
   - label: Read
     terminal: |
@@ -70,7 +70,7 @@ faq:
   - q: Does it see my password?
     a: No. You sign in yourself in the Chrome window. cookietuner never types, fills or reads your credentials, and it deletes the profile when the capture ends.
   - q: Why does reading Chrome fail on macOS 27?
-    a: On macOS 27 the folder of Chrome's cookies is restricted to Chrome itself, and Full Disk Access does not lift it. Read Safari with the exact subdomain, or use `capture`.
+    a: On macOS 27 the folder of Chrome's cookies is restricted to Chrome itself, and Full Disk Access does not lift it. Use `capture`, which does not read that folder.
   - q: Does `-d example.com` include subdomains?
     a: No. The match is exact. A leading dot is ignored. To read `api.example.com`, name it in full.
   - q: Which browsers can capture use?

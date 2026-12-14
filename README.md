@@ -16,7 +16,7 @@ uv tool install cookietuner
 ## Example
 
 ```sh
-cookietuner cookies -b chrome -d github.com
+cookietuner cookies -b safari -d github.com
 ```
 
 ## Learn more
@@ -27,8 +27,8 @@ cookietuner cookies -b chrome -d github.com
 - [Capture a session](https://cookietuner.alltuner.com/docs/guides/capture-a-session/): sign in once and keep the cookies.
 - [Command line](https://cookietuner.alltuner.com/docs/reference/cli/) and [Python API](https://cookietuner.alltuner.com/docs/reference/python-api/): every option and name.
 - [Changelog](https://cookietuner.alltuner.com/docs/changelog/)
-- [Contributing](CONTRIBUTING.md)
-- [License](LICENSE): MIT.
+- [Contributing](https://github.com/alltuner/cookietuner/blob/main/CONTRIBUTING.md)
+- [License](https://github.com/alltuner/cookietuner/blob/main/LICENSE): MIT.
 - [Sponsor the project](https://alltuner.com/sponsor/)
 
 cookietuner is an open source project by [All Tuner Labs](https://www.alltuner.com/).

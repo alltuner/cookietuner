@@ -29,13 +29,15 @@ cookietuner reads cookie stores that exist only on macOS. On any other system th
 `cookies` reads the cookies that a browser stores on your Mac. The `-b` option is required.
 
 ```sh
-cookietuner cookies -b chrome -d github.com
+cookietuner cookies -b safari -d github.com
 ```
 
-The first time you read Chrome, macOS asks for access to the Keychain entry "Chrome Safe Storage". Chrome encrypts its cookies with that key, and cookietuner needs it to decrypt them.
+macOS keeps Safari's cookie file in a protected folder. If cookietuner fails with a permission error, grant Full Disk Access to the terminal or app that runs it: System Settings, then Privacy & Security, then Full Disk Access.
+
+To read Chrome, use `-b chrome`. The first time, macOS asks for access to the Keychain entry "Chrome Safe Storage". Chrome encrypts its cookies with that key, and cookietuner needs it to decrypt them.
 
 :::note[Chrome on macOS 27]
-On macOS 27 the folder of Chrome's cookies is restricted to Chrome itself, so `cookies -b chrome` fails with an error. Full Disk Access does not lift it. Read Safari instead, or use `capture`.
+On macOS 27 the folder of Chrome's cookies is restricted to Chrome itself, so `cookies -b chrome` fails with an error. Full Disk Access does not lift it. Use `capture`, which does not read that folder.
 :::
 
 ## Capture a fresh sign-in

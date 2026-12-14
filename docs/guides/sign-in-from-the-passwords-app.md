@@ -32,8 +32,4 @@ To fix it, open System Settings, then Privacy & Security, then Full Disk Access.
 
 If the extension is not installed in Chrome, the capture fails with exit code 7. Full Disk Access does not help with that one: install the extension.
 
-:::caution[macOS 27]
-On macOS 27, cookietuner's error for Chrome's cookie store says that Full Disk Access does not lift the restriction on Chrome's folder. We did not test `--passwords` on macOS 27. If it fails with exit code 6 there, capture without it.
-:::
-
 Capturing without `--passwords` needs no access to the folder at all. If you only need the cookies, drop the flag.

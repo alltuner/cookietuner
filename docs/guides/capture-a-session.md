@@ -33,7 +33,7 @@ Without any `--until` option, the capture ends when you close the browser. It re
 cookietuner capture --url https://example.com/login -d example.com
 ```
 
-[Wait for the right cookies](/docs/guides/wait-for-a-sign-in/) explains how to tell a signed-in session from an anonymous one.
+[Wait for the right cookies](/docs/guides/wait-for-the-right-cookies/) explains how to tell a signed-in session from an anonymous one.
 
 ## Capture more than one domain
 

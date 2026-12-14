@@ -25,13 +25,13 @@ cookietuner decrypts Chrome's cookie database with the key in your macOS Keychai
 cookietuner cookies -b safari
 ```
 
-cookietuner parses Safari's `Cookies.binarycookies` file directly, including the SameSite flag.
+cookietuner parses Safari's `Cookies.binarycookies` file directly, including the SameSite flag. macOS protects that file. If cookietuner fails with a permission error, grant Full Disk Access to your terminal.
 
 </TabItem>
 </Tabs>
 
 :::caution[Chrome on macOS 27]
-On macOS 27 only Chrome can read its own cookie folder. `cookies -b chrome` fails, and Full Disk Access does not help. Read Safari, or [capture a session](/docs/guides/capture-a-session/).
+On macOS 27 only Chrome can read its own cookie folder. `cookies -b chrome` fails, and Full Disk Access does not help. [Capture a session](/docs/guides/capture-a-session/) instead.
 :::
 
 ## Filter by domain
@@ -86,7 +86,8 @@ cookietuner cookies -b chrome -d github.com -o line |
 The JSON format feeds `jq`.
 
 ```sh
-cookietuner cookies -b chrome -d github.com -o json | jq '.[].value'
+cookietuner cookies -b chrome -d github.com -o json |
+  jq '.[].value'
 ```
 
 Each cookie in the JSON has these fields. A field with no value, such as `expires` on a session cookie, is left out.
