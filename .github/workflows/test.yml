@@ -16,26 +16,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The matrix exists to catch a change that quietly needs a newer Python than
-  # `requires-python` promises, so on main it covers every version in the
-  # classifiers. Pull requests run only the oldest and newest: hosted macOS
-  # runners are scarce, and a queued job can be cancelled before it starts.
-  matrix:
-    name: python ${{ matrix.python }}
+  # Pull requests run the oldest and newest supported Python on one runner:
+  # hosted macOS is capped at 5 concurrent jobs per org, so every extra runner
+  # queues, and a queued job can be cancelled before it starts. The branch
+  # ruleset requires this job by its name, `python`. A job skipped by `if:`
+  # reports success, so on main this job shows as skipped.
+  python:
+    if: github.event_name == 'pull_request'
     # macOS: the package reads macOS cookie stores and refuses to run elsewhere.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      # The runner has no signed-in browser, so the store backends return
+      # nothing and assert that; the Chrome-driving tests are deselected.
+      - name: Run the tests on Python 3.11
+        run: uv run --python 3.11 pytest -m "not browser"
+
+      - name: Run the tests on Python 3.15
+        run: uv run --python 3.15 pytest -m "not browser"
+
+  # On main (and manual runs) every version in the classifiers gets its own
+  # job, to catch a change that quietly needs a newer Python than
+  # `requires-python` promises. On pull requests this job is skipped before it
+  # expands, so it reports under the bare id `matrix` and is not required.
+  matrix:
+    if: github.event_name != 'pull_request'
+    name: python ${{ matrix.python }}
     runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
-        python: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11", "3.15"]' || '["3.11", "3.12", "3.13", "3.14", "3.15"]') }}
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
 
       - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Run the tests
-        # The runner has no signed-in browser, so the store backends return
-        # nothing and assert that; the Chrome-driving tests are deselected.
         run: uv run --python ${{ matrix.python }} pytest -m "not browser"
 
   # Kept apart because these launch Chrome: slower, and the first thing to go
