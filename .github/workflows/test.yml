@@ -17,7 +17,9 @@ concurrency:
 
 jobs:
   # The matrix exists to catch a change that quietly needs a newer Python than
-  # `requires-python` promises, so it covers every version in the classifiers.
+  # `requires-python` promises, so on main it covers every version in the
+  # classifiers. Pull requests run only the oldest and newest: hosted macOS
+  # runners are scarce, and a queued job can be cancelled before it starts.
   matrix:
     name: python ${{ matrix.python }}
     # macOS: the package reads macOS cookie stores and refuses to run elsewhere.
@@ -25,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        python: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11", "3.15"]' || '["3.11", "3.12", "3.13", "3.14", "3.15"]') }}
     steps:
       - uses: actions/checkout@v7
 
