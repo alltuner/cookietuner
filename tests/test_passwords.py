@@ -116,7 +116,9 @@ def test_an_unreadable_profile_is_not_a_missing_extension(
     finally:
         profile.chmod(0o700)
 
-    assert "Full Disk Access" in str(caught.value)
+    message = str(caught.value)
+    assert str(profile) in message
+    assert "without --passwords" in message
 
 
 @_needs_an_unprivileged_user

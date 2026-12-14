@@ -78,10 +78,11 @@ def _profile_access_denied(path: Path, exc: OSError) -> ProfileAccessDenied:
     """Builds the error for a profile folder macOS won't let us read."""
     return ProfileAccessDenied(
         f"Chrome's profile folder is unreadable: {path}: {exc.strerror or exc}. "
-        "macOS withholds it until the program running cookietuner has Full "
-        "Disk Access: grant it in System Settings > Privacy & Security > Full "
-        "Disk Access, to the terminal or app cookietuner runs under. Capturing "
-        "without --passwords needs no access to the folder at all."
+        "On macOS 27 this folder is restricted to Chrome itself and Full Disk "
+        "Access does not lift it, so --passwords can't load the extension "
+        "there: run without --passwords and sign in by typing. Capturing "
+        "without --passwords needs no access to the folder at all. On earlier "
+        "macOS versions, grant Full Disk Access to your terminal."
     )
 
 
