@@ -32,8 +32,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/alltuner/cookietuner"
-Documentation = "https://cookietuner.alltuner.com"
+Homepage = "https://cookietuner.alltuner.com/"
+Documentation = "https://cookietuner.alltuner.com/docs/"
+Changelog = "https://cookietuner.alltuner.com/docs/changelog/"
 Repository = "https://github.com/alltuner/cookietuner"
 Issues = "https://github.com/alltuner/cookietuner/issues"
 
@@ -51,8 +52,6 @@ markers = [
 
 [dependency-groups]
 dev = [
-    "mkdocs>=1.6.1",
-    "mkdocs-material>=9.7.1",
     "prek>=0.3.0",
     "pytest>=9.0.2",
     "ruff>=0.14.14",
