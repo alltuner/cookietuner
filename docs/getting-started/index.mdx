@@ -1,0 +1,57 @@
+---
+title: Getting started
+description: Install cookietuner, read the cookies of a browser, and capture a fresh sign-in.
+sidebar:
+  order: 1
+---
+
+## Install
+
+<Install installers={[
+  { label: "uv", command: "uv tool install cookietuner" },
+  { label: "From source", command: "git clone https://github.com/alltuner/cookietuner.git && cd cookietuner && uv sync" },
+]} />
+
+To run it once without installing, put `uvx` in front: `uvx cookietuner cookies -b safari`.
+
+:::caution[macOS only]
+cookietuner reads cookie stores that exist only on macOS. On any other system the command prints an error and exits with code 1.
+:::
+
+## Requirements
+
+- macOS.
+- Python 3.11 or newer.
+- Chrome, Safari or both. `capture` needs Google Chrome.
+
+## Read the cookies of a browser
+
+`cookies` reads the cookies that a browser stores on your Mac. The `-b` option is required.
+
+```sh
+cookietuner cookies -b chrome -d github.com
+```
+
+The first time you read Chrome, macOS asks for access to the Keychain entry "Chrome Safe Storage". Chrome encrypts its cookies with that key, and cookietuner needs it to decrypt them.
+
+:::note[Chrome on macOS 27]
+On macOS 27 the folder of Chrome's cookies is restricted to Chrome itself, so `cookies -b chrome` fails with an error. Full Disk Access does not lift it. Read Safari instead, or use `capture`.
+:::
+
+## Capture a fresh sign-in
+
+`capture` opens Chrome on a new, empty profile. You sign in by hand. When the cookies you asked for exist, cookietuner prints them and closes the browser.
+
+```sh
+cookietuner capture --url https://example.com/login \
+  -d example.com --until session_id -o json
+```
+
+cookietuner never types, fills or reads your credentials. It deletes the profile when the capture ends.
+
+## Next steps
+
+- [Read browser cookies](/docs/guides/read-browser-cookies/): profiles, domains and output formats.
+- [Capture a session](/docs/guides/capture-a-session/): sign in once, keep the cookies.
+- [Use it from Python](/docs/guides/use-it-from-python/): the same capture as a function.
+- [Command line](/docs/reference/cli/): every command, option and exit code.

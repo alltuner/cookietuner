@@ -1,0 +1,110 @@
+---
+title: Read browser cookies
+description: List the cookies that Chrome or Safari stores, filter them by domain and profile, and print them in the format you need.
+sidebar:
+  order: 1
+---
+
+## Choose a browser
+
+The `cookies` command reads one browser. The `-b` option is required.
+
+<Tabs syncKey="browser">
+<TabItem label="Chrome">
+
+```sh
+cookietuner cookies -b chrome
+```
+
+cookietuner decrypts Chrome's cookie database with the key in your macOS Keychain. It reads the Chrome 130 and newer format.
+
+</TabItem>
+<TabItem label="Safari">
+
+```sh
+cookietuner cookies -b safari
+```
+
+cookietuner parses Safari's `Cookies.binarycookies` file directly, including the SameSite flag.
+
+</TabItem>
+</Tabs>
+
+:::caution[Chrome on macOS 27]
+On macOS 27 only Chrome can read its own cookie folder. `cookies -b chrome` fails, and Full Disk Access does not help. Read Safari, or [capture a session](/docs/guides/capture-a-session/).
+:::
+
+## Filter by domain
+
+Use `-d` to keep the cookies of one domain. The match is exact. A leading dot is ignored, and subdomains do not match: `-d x.com` returns the cookies of `.x.com`, but not those of `api.x.com` or `dropbox.com`.
+
+```sh
+cookietuner cookies -b chrome -d github.com
+```
+
+To read a subdomain, name it in full.
+
+```sh
+cookietuner cookies -b safari -d www.example.com
+```
+
+## Choose a Chrome profile
+
+Chrome keeps each profile in its own folder. List the profiles, then pass the one you want with `-p`. The default is `Default`. Safari has one profile, so `-p` does nothing there.
+
+```sh
+cookietuner profiles -b chrome
+cookietuner cookies -b chrome -p "Profile 1"
+```
+
+`profiles` without `-b` lists the profiles of every browser.
+
+## Choose an output format
+
+Use `-o` to change how the cookies print.
+
+| Format | Option | Shows |
+|---|---|---|
+| Table | `-o table` | Domain, name, value, expiry and flags (Secure, HttpOnly, SameSite). This is the default. |
+| Short | `-o short` | Domain, name and value. |
+| Line | `-o line` | One cookie per line as `domain name value`, with the full value. |
+| JSON | `-o json` | A list of cookie objects, with the full value. |
+
+The table formats cut long values with `...`. The line and JSON formats print the whole value.
+
+## Use the output in a script
+
+The line format splits on spaces, so a shell loop can read it.
+
+```sh
+cookietuner cookies -b chrome -d github.com -o line |
+  while read domain name value; do
+    echo "Cookie: $name = $value"
+  done
+```
+
+The JSON format feeds `jq`.
+
+```sh
+cookietuner cookies -b chrome -d github.com -o json | jq '.[].value'
+```
+
+Each cookie in the JSON has these fields. A field with no value, such as `expires` on a session cookie, is left out.
+
+```json
+[
+  {
+    "domain": ".github.com",
+    "name": "logged_in",
+    "value": "yes",
+    "path": "/",
+    "expires": "2027-01-27T12:00:00Z",
+    "is_secure": true,
+    "is_httponly": true,
+    "same_site": "lax",
+    "is_expired": false
+  }
+]
+```
+
+cookietuner prints cookies to stdout and everything else to stderr, so a pipe gets only the cookies.
