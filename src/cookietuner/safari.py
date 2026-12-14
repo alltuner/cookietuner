@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .domain import domain_matches
+from .errors import CookieStoreUnreadable
 from .models import BrowserProfile, Cookie
 
 # Sandboxed Safari (modern macOS) stores cookies here
@@ -131,13 +132,24 @@ def get_cookies(
 
     Returns:
         List of Cookie objects.
+
+    Raises:
+        CookieStoreUnreadable: if the cookie file exists but macOS denies reading it.
     """
     cookies_path = _get_cookies_path()
     if cookies_path is None:
         return []
 
-    with open(cookies_path, "rb") as f:
-        data = f.read()
+    try:
+        with open(cookies_path, "rb") as f:
+            data = f.read()
+    except PermissionError as exc:
+        raise CookieStoreUnreadable(
+            f"Safari's cookie file is unreadable: {cookies_path}: {exc.strerror}. "
+            "Grant Full Disk Access to the terminal app running cookietuner "
+            "(System Settings > Privacy & Security > Full Disk Access), "
+            "then restart it."
+        ) from exc
 
     cookies: list[Cookie] = []
 
