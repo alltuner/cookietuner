@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.4](https://github.com/alltuner/cookietuner/compare/v0.3.3...v0.3.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* report an unreadable Safari cookie file clearly ([#80](https://github.com/alltuner/cookietuner/issues/80)) ([abf99e4](https://github.com/alltuner/cookietuner/commit/abf99e4abe37f9714bd5721b0dd0a03cfe341b25))
+* say that --passwords can't read Chrome's folder on macOS 27 ([#81](https://github.com/alltuner/cookietuner/issues/81)) ([acef24e](https://github.com/alltuner/cookietuner/commit/acef24eef2c66317dddc0888ca75f96b8e5276ef))
+
+
+### Documentation Updates
+
+* rebuild the site on the docs kit ([#79](https://github.com/alltuner/cookietuner/issues/79)) ([6c0deb9](https://github.com/alltuner/cookietuner/commit/6c0deb98e2fea891b4e5d2bfbe1dbbb13d3a97bc))
+
+
+### CI/CD Changes
+
+* run fewer macOS jobs on pull requests ([#82](https://github.com/alltuner/cookietuner/issues/82)) ([d3f1f1d](https://github.com/alltuner/cookietuner/commit/d3f1f1db153b123c7684052f9e45610a518d7346))
+
 ## [0.3.3](https://github.com/alltuner/cookietuner/compare/v0.3.2...v0.3.3) (2026-12-14)
 
 
