@@ -39,8 +39,11 @@ jobs:
         run: uv run --python ${{ matrix.python }} pytest -m "not browser"
 
   # Kept apart because these launch Chrome: slower, and the first thing to go
-  # wrong on a runner without a desktop session.
+  # wrong on a runner without a desktop session. Main only: hosted macOS
+  # runners are scarce, and the browser tests run locally before a pull
+  # request opens. A job skipped by `if:` still reports success.
   browser:
+    if: github.event_name != 'pull_request'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
