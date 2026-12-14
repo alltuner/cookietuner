@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.3.3](https://github.com/alltuner/cookietuner/compare/v0.3.2...v0.3.3) (2026-12-14)
+
+
+### Miscellaneous Chores
+
+* **deps:** update astral-sh/setup-uv action to v10.4.2 ([#70](https://github.com/alltuner/cookietuner/issues/70)) ([d84d60e](https://github.com/alltuner/cookietuner/commit/d84d60ea254c0add101ea23cff5ca622f45f6073))
+
+
+### Documentation Updates
+
+* link the sponsor page by its trailing-slash URL ([#71](https://github.com/alltuner/cookietuner/issues/71)) ([a5d7e92](https://github.com/alltuner/cookietuner/commit/a5d7e92def9d1c721d78957ce51d02ec674c1d33))
+* use the carved tool logo from brand.alltuner.com ([#75](https://github.com/alltuner/cookietuner/issues/75)) ([51731ce](https://github.com/alltuner/cookietuner/commit/51731ce5b4e7c9fe51f0a5636228c395a81cfa3f))
+
+
+### CI/CD Changes
+
+* build the docs with just site and deploy with Wrangler ([#74](https://github.com/alltuner/cookietuner/issues/74)) ([7db1838](https://github.com/alltuner/cookietuner/commit/7db18380f0bf8ffc8998f3f6474a8aedd4f4bc13))
+* declare GITHUB_TOKEN permissions per job ([#76](https://github.com/alltuner/cookietuner/issues/76)) ([554a679](https://github.com/alltuner/cookietuner/commit/554a6798a2e99211178cd25ef1fa1199234e4bf4))
+* read the release app key from the release environment ([#78](https://github.com/alltuner/cookietuner/issues/78)) ([f98447a](https://github.com/alltuner/cookietuner/commit/f98447a578b4f5bc93388bc55c275ea45a318996))
+* run release-please with the release app token ([#77](https://github.com/alltuner/cookietuner/issues/77)) ([5e2b935](https://github.com/alltuner/cookietuner/commit/5e2b93593fca88b45d9dbfad079dce7889746850))
+
 ## [0.3.2](https://github.com/alltuner/cookietuner/compare/v0.3.1...v0.3.2) (2026-10-15)
 
 
