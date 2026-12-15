@@ -1,0 +1,11 @@
+# ABOUTME: Short texts that open a version on the changelog page, written by hand for the releases that need one.
+# ABOUTME: The key is the version without "v". The build fails if the changelog has no such version.
+
+"0.3.0": |
+  `capture` can now wait for a cookie value or a page URL, not only a cookie name, so it no longer stops too early on sites that give visitors a session cookie. `capture(domain=)` is now `capture(domains=)`.
+
+"0.2.2": |
+  New `cookietuner capture`: sign in to a site in a temporary Chrome window, and get its cookies.
+
+"0.2.0": |
+  Domains now match exactly. `x.com` no longer returns cookies from `dropbox.com`. Ask for `www.linkedin.com` to get its own cookies.
