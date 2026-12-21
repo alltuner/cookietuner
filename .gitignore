@@ -13,3 +13,5 @@ wheels/
 site/
 
 .wrangler/
+/node_modules/
+/.cloudflare/
