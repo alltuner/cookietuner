@@ -38,25 +38,39 @@ jobs:
       - name: Run the tests on Python 3.15
         run: uv run --python 3.15 pytest -m "not browser"
 
-  # On main (and manual runs) every version in the classifiers gets its own
-  # job, to catch a change that quietly needs a newer Python than
-  # `requires-python` promises. On pull requests this job is skipped before it
-  # expands, so it reports under the bare id `matrix` and is not required.
+  # On main (and manual runs) every version in the classifiers is tested, to
+  # catch a change that quietly needs a newer Python than `requires-python`
+  # promises. The versions run in sequence on one runner: each takes seconds,
+  # while every extra hosted macOS runner can queue for minutes. One step per
+  # version, so a failure still names it. On pull requests this job is skipped,
+  # so it reports under the bare id `matrix` and is not required.
   matrix:
     if: github.event_name != 'pull_request'
-    name: python ${{ matrix.python }}
+    name: python versions
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
 
       - uses: astral-sh/setup-uv@v10.4.2
 
-      - name: Run the tests
-        run: uv run --python ${{ matrix.python }} pytest -m "not browser"
+      - name: Run the tests on Python 3.11
+        run: uv run --python 3.11 pytest -m "not browser"
+
+      - name: Run the tests on Python 3.12
+        if: ${{ !cancelled() }}
+        run: uv run --python 3.12 pytest -m "not browser"
+
+      - name: Run the tests on Python 3.13
+        if: ${{ !cancelled() }}
+        run: uv run --python 3.13 pytest -m "not browser"
+
+      - name: Run the tests on Python 3.14
+        if: ${{ !cancelled() }}
+        run: uv run --python 3.14 pytest -m "not browser"
+
+      - name: Run the tests on Python 3.15
+        if: ${{ !cancelled() }}
+        run: uv run --python 3.15 pytest -m "not browser"
 
   # Kept apart because these launch Chrome: slower, and the first thing to go
   # wrong on a runner without a desktop session. Main only: hosted macOS
