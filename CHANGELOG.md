@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.3.5](https://github.com/alltuner/cookietuner/compare/v0.3.4...v0.3.5) (2026-12-26)
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#94](https://github.com/alltuner/cookietuner/issues/94)) ([1009db9](https://github.com/alltuner/cookietuner/commit/1009db934f4a0cd48d2b79df8e6ee4ee9795d481))
+* **deps:** update dependency uv_build to &gt;=0.14.0,&lt;0.15.0 ([#93](https://github.com/alltuner/cookietuner/issues/93)) ([864b7c3](https://github.com/alltuner/cookietuner/commit/864b7c3708eab90be36b419d8a17f4a9bc893916))
+
+
+### Documentation Updates
+
+* keep the README logo readable on white pages in dark mode ([#92](https://github.com/alltuner/cookietuner/issues/92)) ([3eef8b5](https://github.com/alltuner/cookietuner/commit/3eef8b5088b16d0a1b941dad2bc32f973ffa2d3b))
+* use docs kit 0.5.3 ([#86](https://github.com/alltuner/cookietuner/issues/86)) ([c8f499a](https://github.com/alltuner/cookietuner/commit/c8f499a22804e3d354bda48a712e8f7117b6dadf))
+* use docs kit 0.5.4 ([#87](https://github.com/alltuner/cookietuner/issues/87)) ([9b063da](https://github.com/alltuner/cookietuner/commit/9b063da9f2debaa368cf5f8002a2db7f8525a1bb))
+* use docs kit 0.5.5 ([#88](https://github.com/alltuner/cookietuner/issues/88)) ([449a55f](https://github.com/alltuner/cookietuner/commit/449a55fafde5e6885c1b6962907b0de2e80373b4))
+* use docs kit 0.5.6 ([#89](https://github.com/alltuner/cookietuner/issues/89)) ([d51312b](https://github.com/alltuner/cookietuner/commit/d51312b8b18ff52415832925db3768dabddc9bf3))
+* use docs kit 0.5.7, with security headers ([#90](https://github.com/alltuner/cookietuner/issues/90)) ([2a606be](https://github.com/alltuner/cookietuner/commit/2a606befc6ef1345a6470a126f444b101f9fa025))
+* use docs kit 0.6.0, with the version line and a readable changelog ([#91](https://github.com/alltuner/cookietuner/issues/91)) ([072943c](https://github.com/alltuner/cookietuner/commit/072943c6cd220799eb98c8bbd1aec41e07dd7d3b))
+
+
+### CI/CD Changes
+
+* run one macOS job on pull requests, the full matrix on main ([#84](https://github.com/alltuner/cookietuner/issues/84)) ([4680615](https://github.com/alltuner/cookietuner/commit/46806155f3fe38c4a68db53da5e0ddc2464c2bdc))
+* run the five Python versions on main in one macOS job ([#96](https://github.com/alltuner/cookietuner/issues/96)) ([70fb17f](https://github.com/alltuner/cookietuner/commit/70fb17fa224d5465a72d32817d4b36f9c3a47a79))
+* run the macOS jobs on the project's own macOS VMs when they have capacity ([#97](https://github.com/alltuner/cookietuner/issues/97)) ([a2b65fc](https://github.com/alltuner/cookietuner/commit/a2b65fcc6a0265a08ac784612364965ee5d07f17))
+
 ## [0.3.4](https://github.com/alltuner/cookietuner/compare/v0.3.3...v0.3.4) (2026-12-14)
 
 
