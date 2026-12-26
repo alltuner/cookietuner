@@ -771,6 +771,7 @@ def test_a_session_captured_until_chrome_quit_knows_the_browser(
     assert {c.name: c.value for c in session.cookies}["session_id"] == "s3cr3t"
 
 
+@pytest.mark.browser
 def test_chrome_app_path_is_the_installed_browser() -> None:
     path = chrome_app_path()
     if path is None:
