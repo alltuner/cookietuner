@@ -1,6 +1,9 @@
 # ABOUTME: Short texts that open a version on the changelog page, written by hand for the releases that need one.
 # ABOUTME: The key is the version without "v". The build fails if the changelog has no such version.
 
+"0.3.5": |
+  cookietuner now requires cryptography 48.0.1 or later. Older cryptography wheels bundle a vulnerable OpenSSL, so installing 0.3.5 upgrades an old cryptography if you have one.
+
 "0.3.0": |
   `capture` can now wait for a cookie value or a page URL, not only a cookie name, so it no longer stops too early on sites that give visitors a session cookie. `capture(domain=)` is now `capture(domains=)`.
 
