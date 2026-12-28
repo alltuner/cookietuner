@@ -141,3 +141,32 @@ def test_get_cookies_leaves_the_keychain_alone_when_unreadable(
         get_cookies()
 
     assert keychain_reads == []
+
+
+# A Chrome Safe Storage key for the password "test-password", and two cookie
+# values that OpenSSL encrypted with it as Chrome does (AES-128-CBC, an IV of
+# 16 spaces, a "v10" prefix). The first carries the 32-byte SHA-256 of the
+# cookie's domain that Chrome 130 and later prepend. OpenSSL made them, so the
+# test checks cookietuner's decryption against an independent implementation.
+_KEY = bytes.fromhex("c0ffe4c25f07f62bfc6ab011d9efa54e")
+_WITH_DOMAIN_HASH = b"v10" + bytes.fromhex(
+    "42eb6dbc282a44eece13d684af50d8a19f621d795dc34415de1b57d17dd6357d"
+    "735c22381bdec69affde17f0530e9c72"
+)
+_WITHOUT_DOMAIN_HASH = b"v10" + bytes.fromhex(
+    "d286f48603a8a81a151e05bf4800e4bc6efb8848d64527f7801fe66e041b4fcc"
+)
+
+
+def test_decrypt_value_strips_the_domain_hash_of_newer_chrome() -> None:
+    assert chrome._decrypt_value(_WITH_DOMAIN_HASH, _KEY, True) == "s3cr3t-value"
+
+
+def test_decrypt_value_reads_a_value_without_a_domain_hash() -> None:
+    assert (
+        chrome._decrypt_value(_WITHOUT_DOMAIN_HASH, _KEY, False) == "plain-old-cookie"
+    )
+
+
+def test_decrypt_value_passes_an_unencrypted_value_through() -> None:
+    assert chrome._decrypt_value(b"plain", _KEY, False) == "plain"
