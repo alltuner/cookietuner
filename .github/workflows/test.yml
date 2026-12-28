@@ -96,16 +96,42 @@ jobs:
         run: uv run --python 3.15 pytest -m "not browser"
 
   # Kept apart because these launch Chrome: slower, and the first thing to go
-  # wrong on a runner without a desktop session. Main only: hosted macOS
-  # runners are scarce, and the browser tests run locally before a pull
-  # request opens. A job skipped by `if:` still reports success.
+  # wrong on a runner without a desktop session. Main only: macOS runners are
+  # scarce, and the browser tests run locally before a pull request opens. A
+  # job skipped by `if:` still reports success.
   browser:
-    if: github.event_name != 'pull_request'
-    runs-on: macos-latest
+    needs: pick
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    runs-on: ${{ needs.pick.outputs.mac || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: astral-sh/setup-uv@v10.4.2
+
+      # The project's macOS VMs ship without Chrome; GitHub's macOS runners
+      # have it. The download is used only if its signature checks out as
+      # Google's: Developer ID team EQHXZ8M8AV, bundle com.google.Chrome, and
+      # accepted by Gatekeeper as notarized. `--strict` can't be used: Google's
+      # own bundle fails it on Finder metadata, installed copies included.
+      - name: Install Google Chrome if the runner lacks it
+        run: |
+          app="/Applications/Google Chrome.app"
+          if [[ -d "$app" ]]; then
+            exit 0
+          fi
+          work="$(mktemp -d)"
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$work/chrome.dmg" \
+            https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg
+          hdiutil attach -nobrowse -readonly -quiet -mountpoint "$work/mnt" "$work/chrome.dmg"
+          downloaded="$work/mnt/Google Chrome.app"
+          requirement='anchor apple generic and certificate leaf[subject.OU] = "EQHXZ8M8AV" and identifier "com.google.Chrome"'
+          codesign --verify --deep -R "=$requirement" "$downloaded" \
+            || { echo "::error::the downloaded Chrome is not signed by Google"; exit 1; }
+          spctl --assess --type execute "$downloaded" \
+            || { echo "::error::Gatekeeper rejects the downloaded Chrome"; exit 1; }
+          ditto "$downloaded" "$app"
+          hdiutil detach -quiet "$work/mnt"
+          codesign --verify --deep -R "=$requirement" "$app"
 
       - name: Check Google Chrome is present
         run: |
