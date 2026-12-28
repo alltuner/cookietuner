@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.6](https://github.com/alltuner/cookietuner/compare/v0.3.5...v0.3.6) (2026-12-28)
+
+
+### Documentation Updates
+
+* open 0.3.5 on the changelog page with the cryptography floor ([#104](https://github.com/alltuner/cookietuner/issues/104)) ([a87cd77](https://github.com/alltuner/cookietuner/commit/a87cd77962e4b0e9f62c13b3a4432d6caa32e560))
+
 ## [0.3.5](https://github.com/alltuner/cookietuner/compare/v0.3.4...v0.3.5) (2026-12-28)
 
 
