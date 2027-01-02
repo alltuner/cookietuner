@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.7](https://github.com/alltuner/cookietuner/compare/v0.3.6...v0.3.7) (2027-01-02)
+
+
+### Miscellaneous Chores
+
+* name All Tuner Labs, S.L. as the copyright holder ([#106](https://github.com/alltuner/cookietuner/issues/106)) ([6413b9a](https://github.com/alltuner/cookietuner/commit/6413b9a5ac872e999e1ed4047f1930f57bb552b8))
+
 ## [0.3.6](https://github.com/alltuner/cookietuner/compare/v0.3.5...v0.3.6) (2026-12-28)
 
 
